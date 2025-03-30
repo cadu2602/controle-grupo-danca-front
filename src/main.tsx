@@ -4,6 +4,7 @@ import './index.css';
 import App from './App.tsx';
 import './i18n';
 import Home from '@/pages/Home.tsx';
+import Members from '@/pages/Members.tsx';
 import MonthlyFees from '@/pages/MonthlyFees.tsx';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 
@@ -19,6 +20,10 @@ const router = createBrowserRouter([
 			{
 				path: 'mensalidades',
 				element: <MonthlyFees />,
+			},
+			{
+				path: 'integrantes',
+				element: <Members />,
 			},
 		],
 	},
