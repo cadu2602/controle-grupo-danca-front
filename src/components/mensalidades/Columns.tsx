@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button';
+
 import type { ColumnDef } from '@tanstack/react-table';
 import { CircleCheck, CircleX, Pencil } from 'lucide-react';
 
@@ -11,6 +12,9 @@ export const columns: ColumnDef<MonthlyFeesData>[] = [
 	{
 		accessorKey: 'name',
 		header: 'Nome',
+		cell: ({ row }) => {
+			return <div>{row.getValue('name')}</div>;
+		},
 	},
 	{
 		accessorKey: 'paid',
@@ -28,6 +32,7 @@ export const columns: ColumnDef<MonthlyFeesData>[] = [
 			return (
 				<Button variant="ghost" className="bg-[#00205E]!">
 					<Pencil />
+					Marcar como pago
 				</Button>
 			);
 		},

@@ -16,6 +16,8 @@ i18n
 		resources: {
 			br: {
 				translation: {
+					nome: 'Nome',
+					pago: 'Pago',
 					meses: {
 						janeiro: 'Janeiro',
 						fevereiro: 'Fevereiro',

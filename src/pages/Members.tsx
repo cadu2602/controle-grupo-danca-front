@@ -218,7 +218,7 @@ const Members = () => {
 		pdfMake.createPdf(docDefinition).open();
 	};
 	return (
-		<div>
+		<div className="pb-10!">
 			<Button
 				onClick={generatePDF}
 				className="mb-6 ml-3 bg-[#00205E]! dark:bg-[#007AFF]! text-white">

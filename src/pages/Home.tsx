@@ -10,7 +10,7 @@ const Home = () => {
 			subtitle: '8 de 10 mensalidades pagas',
 			monthlyFees: [
 				{
-					name: 'Carlos',
+					name: 'Carlos Eduardo',
 					paid: true,
 				},
 				{

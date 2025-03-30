@@ -58,7 +58,10 @@ const AppBar = () => {
 							</DrawerTitle>
 							<Separator />
 							<DrawerTitle className="p-2">
-								<Link to="/integrantes" className="text-white!">
+								<Link
+									onClick={() => showModal(false)}
+									to="/integrantes"
+									className="text-white!">
 									<div className="flex items-center">
 										<User className="mr-2" />
 										<span>Integrantes</span>

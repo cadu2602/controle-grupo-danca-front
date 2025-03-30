@@ -41,44 +41,9 @@ const CardMain = ({ cards }: CardMainProps) => {
 
 	return (
 		<CardContent
-			className={cn('px-3', cards.length > 3 ? 'h-[70vh]!' : '')}
+			className={cn('px-3', cards.length > 3 ? 'h-[76vh]!' : 'h-[80vh]!')}
 			title={t('mensalidadeMes')}>
-			{cards.length > 3 ? (
-				<ScrollArea className="h-[70vh]! w-full pb-10!">
-					<div className="space-y-4">
-						{cards.map(card => {
-							return (
-								<CardContent key={card.title} className="px-4">
-									<div>
-										<div className="flex items-center mb-2">
-											<CalendarDays strokeWidth={3} size={27} />
-											<div className="mx-2 font-bold text-3xl">
-												{card.title}
-											</div>
-										</div>
-										<span className="ml-1">{card.subtitle}</span>
-									</div>
-									<Accordion
-										type="single"
-										collapsible
-										onValueChange={handleShowTable}>
-										<AccordionItem value={card.title}>
-											<AccordionTrigger className="flex cursor-pointer  dark:bg-[#00205E]! text-[#007AFF] bg-white!">
-												{showTable === card.title
-													? t('integrantes.ocultar')
-													: t('integrantes.mostrar')}
-											</AccordionTrigger>
-											<AccordionContent>
-												<DataTable columns={columns} data={card.monthlyFees} />
-											</AccordionContent>
-										</AccordionItem>
-									</Accordion>
-								</CardContent>
-							);
-						})}
-					</div>
-				</ScrollArea>
-			) : (
+			<ScrollArea className="h-[70vh]! w-full">
 				<div className="space-y-4">
 					{cards.map(card => {
 						return (
@@ -109,13 +74,13 @@ const CardMain = ({ cards }: CardMainProps) => {
 						);
 					})}
 				</div>
-			)}
+			</ScrollArea>
 
 			<div>
 				{location.pathname !== '/mensalidades' && (
-					<div className="text-center mt-10">
+					<div className="text-center">
 						<Separator className="m-0 p-0" />
-						<Link to="/mensalidades" className="text-[#007AFF] cursor-pointer ">
+						<Link to="/mensalidades" className="text-[#007AFF] cursor-pointer">
 							{t('mostrarMeses')}
 						</Link>
 					</div>
