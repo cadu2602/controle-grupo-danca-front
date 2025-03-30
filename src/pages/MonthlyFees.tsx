@@ -175,7 +175,11 @@ const MonthlyFees = () => {
 		},
 	];
 
-	return <CardMain cards={cards} />;
+	return (
+		<div className="h-[85vh]!">
+			<CardMain cards={cards} />
+		</div>
+	);
 };
 
 export default MonthlyFees;

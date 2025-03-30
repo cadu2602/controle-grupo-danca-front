@@ -1,5 +1,6 @@
+import { Button } from '@/components/ui/button';
 import type { ColumnDef } from '@tanstack/react-table';
-import { CircleCheck, CircleX } from 'lucide-react';
+import { CircleCheck, CircleX, Pencil } from 'lucide-react';
 
 export interface MonthlyFeesData {
 	name: string;
@@ -20,5 +21,15 @@ export const columns: ColumnDef<MonthlyFeesData>[] = [
 				<CircleX className="text-red-500" />
 			),
 		header: 'Pago',
+	},
+	{
+		id: 'actions',
+		cell: () => {
+			return (
+				<Button variant="ghost" className="bg-[#00205E]!">
+					<Pencil />
+				</Button>
+			);
+		},
 	},
 ];

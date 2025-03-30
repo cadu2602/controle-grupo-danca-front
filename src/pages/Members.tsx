@@ -79,6 +79,102 @@ const Members = () => {
 			rg: '123456789',
 			cpf: '987654321',
 		},
+		{
+			name: 'Carlos',
+			dateBirth: '26/02/2002',
+			rg: '123456789',
+			cpf: '987654321',
+		},
+		{
+			name: 'Carlos',
+			dateBirth: '26/02/2002',
+			rg: '123456789',
+			cpf: '987654321',
+		},
+		{
+			name: 'Carlos',
+			dateBirth: '26/02/2002',
+			rg: '123456789',
+			cpf: '987654321',
+		},
+		{
+			name: 'Carlos',
+			dateBirth: '26/02/2002',
+			rg: '123456789',
+			cpf: '987654321',
+		},
+		{
+			name: 'Carlos',
+			dateBirth: '26/02/2002',
+			rg: '123456789',
+			cpf: '987654321',
+		},
+		{
+			name: 'Carlos',
+			dateBirth: '26/02/2002',
+			rg: '123456789',
+			cpf: '987654321',
+		},
+		{
+			name: 'Carlos',
+			dateBirth: '26/02/2002',
+			rg: '123456789',
+			cpf: '987654321',
+		},
+		{
+			name: 'Carlos',
+			dateBirth: '26/02/2002',
+			rg: '123456789',
+			cpf: '987654321',
+		},
+		{
+			name: 'Carlos',
+			dateBirth: '26/02/2002',
+			rg: '123456789',
+			cpf: '987654321',
+		},
+		{
+			name: 'Carlos',
+			dateBirth: '26/02/2002',
+			rg: '123456789',
+			cpf: '987654321',
+		},
+		{
+			name: 'Carlos',
+			dateBirth: '26/02/2002',
+			rg: '123456789',
+			cpf: '987654321',
+		},
+		{
+			name: 'Carlos',
+			dateBirth: '26/02/2002',
+			rg: '123456789',
+			cpf: '987654321',
+		},
+		{
+			name: 'Carlos',
+			dateBirth: '26/02/2002',
+			rg: '123456789',
+			cpf: '987654321',
+		},
+		{
+			name: 'Carlos',
+			dateBirth: '26/02/2002',
+			rg: '123456789',
+			cpf: '987654321',
+		},
+		{
+			name: 'Carlos',
+			dateBirth: '26/02/2002',
+			rg: '123456789',
+			cpf: '987654321',
+		},
+		{
+			name: 'Carlos',
+			dateBirth: '26/02/2002',
+			rg: '123456789',
+			cpf: '987654321',
+		},
 	];
 
 	const columns: ColumnDef<Member>[] = [

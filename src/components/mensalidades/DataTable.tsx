@@ -2,9 +2,12 @@ import {
 	type ColumnDef,
 	flexRender,
 	getCoreRowModel,
+	getPaginationRowModel,
 	useReactTable,
 } from '@tanstack/react-table';
 
+import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
 import {
 	Table,
 	TableBody,
@@ -13,6 +16,7 @@ import {
 	TableHeader,
 	TableRow,
 } from '@/components/ui/table';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface DataTableProps<TData, TValue> {
 	columns: ColumnDef<TData, TValue>[];
@@ -27,6 +31,7 @@ export function DataTable<TData, TValue>({
 		data,
 		columns,
 		getCoreRowModel: getCoreRowModel(),
+		getPaginationRowModel: getPaginationRowModel(),
 	});
 
 	return (
@@ -72,6 +77,25 @@ export function DataTable<TData, TValue>({
 					)}
 				</TableBody>
 			</Table>
+			<Separator />
+			<div className="flex items-center justify-end space-x-2 py-4">
+				<Button
+					variant="outline"
+					size="sm"
+					onClick={() => table.previousPage()}
+					disabled={!table.getCanPreviousPage()}
+					className="bg-[#00205E]!">
+					<ChevronLeft />
+				</Button>
+				<Button
+					variant="outline"
+					size="sm"
+					onClick={() => table.nextPage()}
+					disabled={!table.getCanNextPage()}
+					className="bg-[#00205E]!">
+					<ChevronRight />
+				</Button>
+			</div>
 		</div>
 	);
 }
