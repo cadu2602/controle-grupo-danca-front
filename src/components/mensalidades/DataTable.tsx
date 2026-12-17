@@ -84,7 +84,7 @@ export function DataTable<TData, TValue>({
 					size="sm"
 					onClick={() => table.previousPage()}
 					disabled={!table.getCanPreviousPage()}
-					className="bg-[#00205E]!">
+					className="rounded-lg">
 					<ChevronLeft />
 				</Button>
 				<Button
@@ -92,7 +92,7 @@ export function DataTable<TData, TValue>({
 					size="sm"
 					onClick={() => table.nextPage()}
 					disabled={!table.getCanNextPage()}
-					className="bg-[#00205E]!">
+					className="rounded-lg">
 					<ChevronRight />
 				</Button>
 			</div>

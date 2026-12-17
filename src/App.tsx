@@ -1,13 +1,18 @@
 import { Outlet } from 'react-router-dom';
-import './App.css';
 import AppBar from './components/AppBar';
+import { BottomNav } from './components/BottomNav';
 
 function App() {
 	return (
-		<div className="bg-white dark:bg-[#00205E] h-screen">
+		<div className="bg-brand-page min-h-dvh text-foreground">
 			<AppBar />
-			<div className="mt-10 px-3">
-				<Outlet />
+			<div className="mx-auto flex max-w-5xl">
+				<BottomNav />
+				<main className="min-w-0 flex-1 px-4.5 pt-6 pb-32 md:px-8 md:pb-12">
+					<div className="mx-auto flex max-w-xl flex-col gap-5">
+						<Outlet />
+					</div>
+				</main>
 			</div>
 		</div>
 	);
