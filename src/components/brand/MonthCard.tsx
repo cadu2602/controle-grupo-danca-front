@@ -1,11 +1,12 @@
-import { GradientCard } from '@/components/brand/GradientCard';
-import { ProgressBar } from '@/components/brand/Progress';
-import { Badge } from '@/components/ui/badge';
-import type { MonthKey } from '@/data/mock';
-import { usePayments } from '@/hooks/PaymentsProvider';
 import { CalendarDays, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
+
+import { GradientCard } from '@/components/brand/GradientCard';
+import { ProgressBar } from '@/components/brand/Progress';
+import { Badge } from '@/components/ui/badge';
+import { usePayments } from '@/hooks/PaymentsProvider';
+import type { MonthKey } from '@/lib/months';
 
 export function MonthCard({ month }: { month: MonthKey }) {
 	const { t } = useTranslation();

@@ -1,3 +1,6 @@
+import { useTranslation } from 'react-i18next';
+
+import type { Member } from '@/api/members';
 import { MemberAvatar } from '@/components/brand/MemberAvatar';
 import { Button } from '@/components/ui/button';
 import {
@@ -9,8 +12,6 @@ import {
 	DrawerHeader,
 	DrawerTitle,
 } from '@/components/ui/drawer';
-import type { Member } from '@/data/mock';
-import { useTranslation } from 'react-i18next';
 
 interface ConfirmPaymentDrawerProps {
 	member: Member | null;

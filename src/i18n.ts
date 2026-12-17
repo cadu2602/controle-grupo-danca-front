@@ -1,8 +1,6 @@
 import i18n from 'i18next';
-
-import { initReactI18next } from 'react-i18next';
-
 import LanguageDetector from 'i18next-browser-languagedetector';
+import { initReactI18next } from 'react-i18next';
 
 i18n
 	.use(LanguageDetector)
@@ -99,14 +97,35 @@ i18n
 						grupo: 'Grupo',
 						titulo: 'Integrantes',
 						ativos: '{{count}} ativos',
-						buscar: 'Buscar por nome',
+						buscar: 'Buscar por nome ou CPF',
 						adicionar: 'Adicionar integrante',
 						nascimento: 'Nascimento',
 						cpf: 'CPF',
 						mostrarMais: 'Mostrar mais {{count}}',
-						nenhum: 'Nenhum integrante com esse nome.',
+						nenhum: 'Nenhum integrante encontrado.',
 						exportar: 'Exportar PDF',
-						maisOpcoes: 'Mais opções',
+						editar: 'Editar {{nome}}',
+					},
+					cadastro: {
+						novo: 'Novo integrante',
+						editar: 'Editar integrante',
+						descricao: 'Só o nome é obrigatório.',
+						nome: 'Nome',
+						nascimento: 'Data de nascimento',
+						rg: 'RG',
+						cpf: 'CPF',
+						cpfPlaceholder: '000.000.000-00',
+						salvar: 'Salvar',
+						salvando: 'Salvando…',
+						cancelar: 'Cancelar',
+						remover: 'Remover integrante',
+						confirmarRemocao: 'Toque de novo para remover',
+						removendo: 'Removendo…',
+					},
+					api: {
+						carregando: 'Carregando integrantes…',
+						tentarDeNovo: 'Tentar de novo',
+						semIntegrantes: 'Nenhum integrante cadastrado ainda.',
 					},
 					caixa: {
 						titulo: 'Livro caixa',

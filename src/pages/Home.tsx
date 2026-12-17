@@ -1,15 +1,18 @@
-import { PageHeading } from '@/components/PageHeading';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
+
+import type { Member } from '@/api/members';
 import { ConfirmPaymentDrawer } from '@/components/brand/ConfirmPaymentDrawer';
 import { GradientCard } from '@/components/brand/GradientCard';
 import { MemberAvatar } from '@/components/brand/MemberAvatar';
 import { MonthCard } from '@/components/brand/MonthCard';
 import { ProgressRing } from '@/components/brand/Progress';
+import { MembersStatus } from '@/components/MembersStatus';
+import { PageHeading } from '@/components/PageHeading';
 import { Button } from '@/components/ui/button';
-import { MONTHS, type Member } from '@/data/mock';
 import { usePayments } from '@/hooks/PaymentsProvider';
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { MONTHS } from '@/lib/months';
 
 const Home = () => {
 	const { t } = useTranslation();
@@ -33,6 +36,8 @@ const Home = () => {
 				})}
 				title={t('inicio.ola')}
 			/>
+
+			<MembersStatus />
 
 			<section className="bg-brand-hero flex flex-col gap-4 rounded-[26px] p-5.5 text-white shadow-[0_18px_40px_rgb(0_87_255/35%)]">
 				<div className="flex items-start justify-between">

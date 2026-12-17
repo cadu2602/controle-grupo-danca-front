@@ -1,7 +1,8 @@
-import { cn } from '@/lib/utils';
 import { BookOpen, House, Users, Wallet } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router-dom';
+
+import { cn } from '@/lib/utils';
 
 const items = [
 	{ to: '/', key: 'inicio', icon: House, end: true },

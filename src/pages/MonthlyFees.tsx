@@ -1,16 +1,19 @@
-import { PageHeading } from '@/components/PageHeading';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useSearchParams } from 'react-router-dom';
+
+import type { Member } from '@/api/members';
 import { ConfirmPaymentDrawer } from '@/components/brand/ConfirmPaymentDrawer';
 import { FilterChips } from '@/components/brand/FilterChips';
 import { GradientCard } from '@/components/brand/GradientCard';
 import { MemberAvatar } from '@/components/brand/MemberAvatar';
 import { ProgressBar } from '@/components/brand/Progress';
+import { MembersStatus } from '@/components/MembersStatus';
+import { PageHeading } from '@/components/PageHeading';
 import { Button } from '@/components/ui/button';
-import { MONTHS, type Member, type MonthKey } from '@/data/mock';
 import { usePayments } from '@/hooks/PaymentsProvider';
+import { MONTHS, type MonthKey } from '@/lib/months';
 import { cn } from '@/lib/utils';
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useSearchParams } from 'react-router-dom';
 
 type Filter = 'todos' | 'pagos' | 'pendentes';
 const FILTERS: Filter[] = ['todos', 'pagos', 'pendentes'];
@@ -48,6 +51,8 @@ const MonthlyFees = () => {
 	return (
 		<>
 			<PageHeading eyebrow={t('app.nome')} title={t('mensalidades.titulo')} />
+
+			<MembersStatus />
 
 			<div className="bg-brand-header -mx-4.5 px-4.5 py-3 md:mx-0 md:rounded-2xl md:px-3">
 				<FilterChips

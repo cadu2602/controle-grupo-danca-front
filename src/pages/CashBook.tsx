@@ -1,7 +1,8 @@
-import { PageHeading } from '@/components/PageHeading';
-import { GradientCard } from '@/components/brand/GradientCard';
 import { NotebookPen } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+
+import { GradientCard } from '@/components/brand/GradientCard';
+import { PageHeading } from '@/components/PageHeading';
 
 const CashBook = () => {
 	const { t } = useTranslation();

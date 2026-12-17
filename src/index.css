@@ -123,7 +123,8 @@
 /* Borda em degradê (assinatura do app) num único elemento */
 @utility border-gradient {
 	border: 1.5px solid transparent;
-	background: linear-gradient(var(--card), var(--card)) padding-box,
+	background:
+		linear-gradient(var(--card), var(--card)) padding-box,
 		var(--grad-border) border-box;
 }
 

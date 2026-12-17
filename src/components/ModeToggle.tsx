@@ -1,6 +1,7 @@
+import { Moon, Sun } from 'lucide-react';
+
 import { Switch } from '@/components/ui/switch';
 import { useTheme } from '@/hooks/ThemeProvider';
-import { Moon, Sun } from 'lucide-react';
 
 export function ModeToggle({ id }: { id?: string }) {
 	const { theme, setTheme } = useTheme();

@@ -1,49 +1,67 @@
 {
-	"$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
 	"vcs": {
 		"enabled": false,
 		"clientKind": "git",
 		"useIgnoreFile": false,
-    "defaultBranch": "main"
+		"defaultBranch": "main"
 	},
 	"files": {
 		"ignoreUnknown": false,
-		"ignore": []
+		"includes": ["**", "!src/gql/**"]
 	},
 	"formatter": {
 		"enabled": true,
-    "formatWithErrors": false,
-    "ignore": [],
-    "attributePosition": "auto",
-    "indentStyle": "tab",
-    "indentWidth": 2,
-    "lineEnding": "lf",
-    "lineWidth": 80
+		"formatWithErrors": false,
+		"includes": ["**"],
+		"attributePosition": "auto",
+		"indentStyle": "tab",
+		"indentWidth": 2,
+		"lineEnding": "lf",
+		"lineWidth": 80
 	},
-	"organizeImports": {
-		"enabled": true
+	"assist": {
+		"actions": {
+			"source": {
+				"organizeImports": {
+					"level": "on",
+					"options": {
+						"groups": [
+							[":NODE:", ":BUN:", ":PACKAGE:", ":PACKAGE_WITH_PROTOCOL:", ":URL:"],
+							":BLANK_LINE:",
+							":ALIAS:",
+							":BLANK_LINE:",
+							":PATH:"
+						]
+					}
+				}
+			}
+		}
 	},
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"recommended": true,
-      "a11y": {
-        "useKeyWithClickEvents": "off"
-      }
+			"preset": "recommended",
+			"a11y": {
+				"useKeyWithClickEvents": "off"
+			}
 		}
+	},
+	"css": {
+		"parser": { "tailwindDirectives": true }
 	},
 	"javascript": {
 		"formatter": {
-      "enabled": true,
-      "arrowParentheses":"asNeeded",
-      "quoteStyle": "single",
-      "bracketSameLine": true,
-      "bracketSpacing": true,
-      "jsxQuoteStyle": "double",
-      "semicolons": "always",
-      "lineWidth": 80,
-      "indentStyle": "tab",
-      "indentWidth": 2
+			"enabled": true,
+			"arrowParentheses": "asNeeded",
+			"quoteStyle": "single",
+			"bracketSameLine": true,
+			"bracketSpacing": true,
+			"jsxQuoteStyle": "double",
+			"semicolons": "always",
+			"lineWidth": 80,
+			"indentStyle": "tab",
+			"indentWidth": 2
 		}
 	}
 }

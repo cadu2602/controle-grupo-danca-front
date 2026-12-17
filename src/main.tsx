@@ -1,15 +1,19 @@
+import { ApolloProvider } from '@apollo/client/react';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import './index.css';
-import App from './App.tsx';
-import './i18n';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+
 import { PaymentsProvider } from '@/hooks/PaymentsProvider';
 import { ThemeProvider } from '@/hooks/ThemeProvider';
-import CashBook from '@/pages/CashBook.tsx';
-import Home from '@/pages/Home.tsx';
-import Members from '@/pages/Members.tsx';
-import MonthlyFees from '@/pages/MonthlyFees.tsx';
-import { RouterProvider, createBrowserRouter } from 'react-router-dom';
+import { apolloClient } from '@/lib/apollo';
+import CashBook from '@/pages/CashBook';
+import Home from '@/pages/Home';
+import Members from '@/pages/Members';
+import MonthlyFees from '@/pages/MonthlyFees';
+
+import App from './App';
+import './i18n';
+import './index.css';
 
 const router = createBrowserRouter([
 	{
@@ -36,12 +40,17 @@ const router = createBrowserRouter([
 	},
 ]);
 
-createRoot(document.getElementById('root')!).render(
+const rootElement = document.getElementById('root');
+if (!rootElement) throw new Error('Elemento #root não encontrado.');
+
+createRoot(rootElement).render(
 	<StrictMode>
-		<ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
-			<PaymentsProvider>
-				<RouterProvider router={router} />
-			</PaymentsProvider>
-		</ThemeProvider>
+		<ApolloProvider client={apolloClient}>
+			<ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+				<PaymentsProvider>
+					<RouterProvider router={router} />
+				</PaymentsProvider>
+			</ThemeProvider>
+		</ApolloProvider>
 	</StrictMode>,
 );

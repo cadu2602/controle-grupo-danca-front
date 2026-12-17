@@ -1,16 +1,20 @@
-import { PageHeading } from '@/components/PageHeading';
-import { GradientCard } from '@/components/brand/GradientCard';
-import { MemberAvatar } from '@/components/brand/MemberAvatar';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import type { Member } from '@/data/mock';
-import { usePayments } from '@/hooks/PaymentsProvider';
-import { maskCpf } from '@/lib/utils';
-import { EllipsisVertical, FileDown, Plus, Search } from 'lucide-react';
+import { FileDown, LoaderCircle, Pencil, Plus, Search } from 'lucide-react';
 import pdfMake from 'pdfmake/build/pdfmake';
 import pdfFonts from 'pdfmake/build/vfs_fonts';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+
+import type { Member } from '@/api/members';
+import { GradientCard } from '@/components/brand/GradientCard';
+import { MemberAvatar } from '@/components/brand/MemberAvatar';
+import { MemberFormDrawer } from '@/components/brand/MemberFormDrawer';
+import { MembersStatus } from '@/components/MembersStatus';
+import { PageHeading } from '@/components/PageHeading';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { usePayments } from '@/hooks/PaymentsProvider';
+import { useMemberSearch } from '@/hooks/useMemberSearch';
+import { formatCpf, formatDate, maskCpf } from '@/lib/utils';
 
 // Registrar as fontes necessárias para o PDF
 pdfMake.vfs = pdfFonts.vfs;
@@ -22,9 +26,9 @@ const generatePDF = (members: Member[]) => {
 		['Nome', 'Data de nascimento', 'RG', 'CPF'],
 		...members.map(member => [
 			{ text: member.name },
-			{ text: member.birthDate },
-			{ text: member.rg },
-			{ text: member.cpf },
+			{ text: formatDate(member.birthDate) },
+			{ text: member.rg ?? '' },
+			{ text: formatCpf(member.cpf) },
 		]),
 	];
 
@@ -45,16 +49,25 @@ const generatePDF = (members: Member[]) => {
 
 const Members = () => {
 	const { t } = useTranslation();
-	const { members } = usePayments();
+	const { members, membersLoading, membersError } = usePayments();
 	const [query, setQuery] = useState('');
 	const [showAll, setShowAll] = useState(false);
+	const [editing, setEditing] = useState<Member | null>(null);
+	const [formOpen, setFormOpen] = useState(false);
+	const search = useMemberSearch(query);
 
-	const q = query.trim().toLowerCase();
-	const filtered = q
-		? members.filter(m => m.name.toLowerCase().includes(q))
-		: members;
-	const visible = q || showAll ? filtered : filtered.slice(0, PAGE_SIZE);
+	const searching = query.trim() !== '';
+	const filtered = search.results ?? (searching ? [] : members);
+	const visible =
+		searching || showAll ? filtered : filtered.slice(0, PAGE_SIZE);
 	const hidden = filtered.length - visible.length;
+
+	const openForm = (member: Member | null) => {
+		setEditing(member);
+		setFormOpen(true);
+	};
+	// A lista e a busca são recarregadas pelo `refetchQueries` das mutations.
+	const afterChange = () => setFormOpen(false);
 
 	return (
 		<>
@@ -71,7 +84,7 @@ const Members = () => {
 			/>
 
 			<div className="flex gap-2.5">
-				<label className="flex min-h-12.5 flex-1 items-center gap-2.5 rounded-2xl border bg-card px-3.5 focus-within:ring-[3px] focus-within:ring-ring/50 dark:bg-white/6">
+				<label className="relative flex min-h-12.5 flex-1 items-center gap-2.5 rounded-2xl border bg-card px-3.5 focus-within:ring-[3px] focus-within:ring-ring/50 dark:bg-white/6">
 					<Search
 						className="size-4.5 text-muted-foreground"
 						aria-hidden="true"
@@ -84,13 +97,27 @@ const Members = () => {
 						placeholder={t('integrantesPagina.buscar')}
 						className="min-w-0 flex-1 bg-transparent text-sm font-medium outline-none placeholder:text-muted-foreground"
 					/>
+					{search.loading && (
+						<LoaderCircle
+							className="size-4 animate-spin text-muted-foreground"
+							aria-hidden="true"
+						/>
+					)}
 				</label>
 				<Button
+					onClick={() => openForm(null)}
 					aria-label={t('integrantesPagina.adicionar')}
 					className="bg-brand-action size-12.5 rounded-2xl text-white">
 					<Plus className="size-5.5" />
 				</Button>
 			</div>
+
+			<MembersStatus />
+			{search.error && (
+				<p role="alert" className="text-sm text-destructive">
+					{search.error}
+				</p>
+			)}
 
 			<ul className="flex flex-col gap-2.5">
 				{visible.map(member => (
@@ -106,7 +133,9 @@ const Members = () => {
 										<dt className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
 											{t('integrantesPagina.nascimento')}
 										</dt>
-										<dd className="text-[13px]">{member.birthDate}</dd>
+										<dd className="text-[13px]">
+											{formatDate(member.birthDate)}
+										</dd>
 									</div>
 									<div className="flex flex-col">
 										<dt className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
@@ -119,18 +148,26 @@ const Members = () => {
 							<Button
 								variant="ghost"
 								size="icon"
-								aria-label={t('integrantesPagina.maisOpcoes')}
+								onClick={() => openForm(member)}
+								aria-label={t('integrantesPagina.editar', {
+									nome: member.name,
+								})}
 								className="size-10 rounded-xl bg-muted dark:bg-white/8">
-								<EllipsisVertical />
+								<Pencil />
 							</Button>
 						</GradientCard>
 					</li>
 				))}
-				{filtered.length === 0 && (
-					<li className="py-6 text-center text-sm text-muted-foreground">
-						{t('integrantesPagina.nenhum')}
-					</li>
-				)}
+				{filtered.length === 0 &&
+					(searching
+						? !search.loading && search.results
+						: !membersLoading && !membersError) && (
+						<li className="py-6 text-center text-sm text-muted-foreground">
+							{searching
+								? t('integrantesPagina.nenhum')
+								: t('api.semIntegrantes')}
+						</li>
+					)}
 			</ul>
 
 			{hidden > 0 && (
@@ -144,10 +181,19 @@ const Members = () => {
 
 			<Button
 				onClick={() => generatePDF(members)}
+				disabled={members.length === 0}
 				className="bg-brand-hero fixed right-4.5 bottom-[calc(6.25rem+env(safe-area-inset-bottom))] z-30 h-13 rounded-full border border-white/30 px-5 font-bold text-white shadow-[0_14px_30px_rgb(0_87_255/45%)] md:bottom-8">
 				<FileDown className="size-5" />
 				{t('integrantesPagina.exportar')}
 			</Button>
+
+			<MemberFormDrawer
+				open={formOpen}
+				member={editing}
+				onOpenChange={setFormOpen}
+				onSaved={afterChange}
+				onDeleted={afterChange}
+			/>
 		</>
 	);
 };
